@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mindful Steps - Your Path to Recovery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary-color:#38bdf8;--secondary-color:#0c4a6e;--background-color:#111827;
+      --text-primary:#f3f4f6;--text-secondary:#9ca3af;--card-background:#1f2937;--border-color:#374151;
+    }
+    body{font-family:'Inter',sans-serif;background-color:var(--background-color);color:var(--text-primary)}
+    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--background-color)}
+    ::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}
+    ::-webkit-scrollbar-thumb:hover{background:#4b5563}
+    input[type='range']{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--border-color);border-radius:9999px;cursor:pointer}
+    input[type='range']::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;background:var(--primary-color);border-radius:50%;cursor:pointer;border:2px solid var(--card-background);margin-top:-8px}
+    input[type='range']::-moz-range-thumb{width:20px;height:20px;background:var(--primary-color);border-radius:50%;cursor:pointer;border:2px solid var(--card-background)}
+    .nav-active{background-color:var(--primary-color);color:white}
+  </style>
+</head>
+<body class="antialiased">
+<div id="app" class="flex flex-col min-h-screen">
+  <!-- Header -->
+  <header class="bg-[var(--card-background)] shadow-lg sticky top-0 z-50 border-b border-[var(--border-color)]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <svg class="h-8 w-8 text-[var(--primary-color)]" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 5a1 1 0 100 2h1a1 1 0 100-2H7zM5 9a1 1 0 000 2h3a1 1 0 100-2H5zm10-4a1 1 0 10-2 0v1a1 1 0 102 0V5zM9 9a1 1 0 100 2h3a1 1 0 100-2H9zm5-4a1 1 0 10-2 0v1a1 1 0 102 0V5z" clip-rule="evenodd"></path></svg>
+            <span class="text-xl font-bold">Mindful Steps</span>
+          </div>
+          <div class="hidden md:block">
+            <div id="nav-links" class="ml-10 flex items-baseline space-x-4">
+              <a href="#home" class="nav-link nav-active px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="home">Home</a>
+              <a href="#track" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="track">Track</a>
+              <a href="#trends" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="trends">Trends</a>
+              <a href="#trophy" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="trophy">Trophy Room</a>
+              <a href="#learn" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="learn">Learn</a>
+              <a href="#support" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="support">Support</a>
+              <a href="#settings" class="nav-link text-gray-300 hover:bg-[var(--secondary-color)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-page="settings">Settings</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="sos-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full flex items-center gap-2 transition-transform transform hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 0l-3.536 3.536m3.536-3.536l3.536 3.536m-3.536-3.536l-3.536-3.536M12 21a9 9 0 110-18 9 9 0 010 18z"></path></svg>
+            <span class="hidden sm:inline">SOS</span>
+          </button>
+          <div class="relative">
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <p class="text-sm font-medium">Atharv Krishn</p>
+                <p class="text-xs text-[var(--text-secondary)]">🔥 12 Days | 💎 1,250 Points</p>
+              </div>
+              <button class="h-10 w-10 rounded-full bg-cover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--card-background)] focus:ring-[var(--primary-color)]" style='background-image:url("https://images.unsplash.com/photo-1552058544-f2b08422138a?q=80&w=2598&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")'></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow">
+    <!-- Home -->
+    <div id="page-home" class="page-content">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-8 border border-[var(--border-color)] text-center">
+          <h1 class="text-4xl font-bold text-white mb-4">Welcome back, Atharv!</h1>
+          <p class="text-lg text-[var(--text-secondary)] mb-6">Your journey is a marathon, not a sprint. Keep taking it one mindful step at a time.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[var(--background-color)] p-6 rounded-lg border border-[var(--border-color)]">
+              <h3 class="font-semibold text-lg mb-2">Today's Goal</h3>
+              <p class="text-[var(--text-secondary)]">Complete your daily log and read one article in the Learn tab.</p>
+            </div>
+            <div class="bg-[var(--background-color)] p-6 rounded-lg border border-[var(--border-color)]">
+              <h3 class="font-semibold text-lg mb-2">Your Longest Streak</h3>
+              <p class="text-4xl font-bold text-[var(--primary-color)]">🔥 12 Days</p>
+            </div>
+            <div class="bg-[var(--background-color)] p-6 rounded-lg border border-[var(--border-color)]">
+              <h3 class="font-semibold text-lg mb-2">Next Milestone</h3>
+              <p class="text-[var(--text-secondary)]">Reach a 14-day streak to unlock the "Resilience" badge.</p>
+            </div>
+          </div>
+          <button onclick="navigateTo('track')" class="mt-8 bg-[var(--primary-color)] text-white font-semibold px-8 py-3 rounded-md hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition-colors duration-200">
+            Start Your Daily Log
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track -->
+    <div id="page-track" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8">Daily Log for <span id="log-date"></span></h1>
+        <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+          <form id="daily-log-form" class="space-y-8">
+            <div>
+              <label class="block text-lg font-medium mb-3">How are you feeling today?</label>
+              <div class="flex flex-wrap gap-3">
+                <label class="flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-medium border border-[var(--border-color)] has-[:checked]:bg-[var(--primary-color)] has-[:checked]:text-white has-[:checked]:border-[var(--primary-color)] transition-colors"><input class="sr-only" name="mood" type="radio" value="Happy"/>Happy</label>
+                <label class="flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-medium border border-[var(--border-color)] has-[:checked]:bg-[var(--primary-color)] has-[:checked]:text-white has-[:checked]:border-[var(--primary-color)] transition-colors"><input class="sr-only" name="mood" type="radio" value="Calm"/>Calm</label>
+                <label class="flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-medium border border-[var(--border-color)] has-[:checked]:bg-[var(--primary-color)] has-[:checked]:text-white has-[:checked]:border-[var(--primary-color)] transition-colors"><input class="sr-only" name="mood" type="radio" value="Neutral"/>Neutral</label>
+                <label class="flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-medium border border-[var(--border-color)] has-[:checked]:bg-[var(--primary-color)] has-[:checked]:text-white has-[:checked]:border-[var(--primary-color)] transition-colors"><input class="sr-only" name="mood" type="radio" value="Anxious"/>Anxious</label>
+                <label class="flex items-center justify-center cursor-pointer rounded-full px-4 py-2 text-sm font-medium border border-[var(--border-color)] has-[:checked]:bg-[var(--primary-color)] has-[:checked]:text-white has-[:checked]:border-[var(--primary-color)] transition-colors"><input class="sr-only" name="mood" type="radio" value="Sad"/>Sad</label>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="space-y-2">
+                <label class="block text-lg font-medium" for="stress-level">Stress Level</label>
+                <div class="flex items-center gap-4">
+                  <span class="text-sm text-[var(--text-secondary)]">Low</span>
+                  <input class="range-slider w-full" id="stress-level" max="10" min="1" name="stress-level" type="range" value="5"/>
+                  <span class="text-sm text-[var(--text-secondary)]">High</span>
+                  <span class="font-semibold w-6 text-center">5</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label class="block text-lg font-medium" for="temptation-severity">Temptation Severity</label>
+                <div class="flex items-center gap-4">
+                  <span class="text-sm text-[var(--text-secondary)]">None</span>
+                  <input class="range-slider w-full" id="temptation-severity" max="10" min="1" name="temptation-severity" type="range" value="3"/>
+                  <span class="text-sm text-[var(--text-secondary)]">High</span>
+                  <span class="font-semibold w-6 text-center">3</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-lg font-medium mb-2" for="journal-entry">Today's Journal</label>
+              <textarea class="w-full bg-[var(--background-color)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-md py-2 px-3 placeholder-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent transition-colors" id="journal-entry" name="journal-entry" placeholder="Describe any challenges, victories, or situations you encountered..." rows="4"></textarea>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="text-lg font-medium">Medication Reminders & Log</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input id="reminder-entry" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-md py-2 px-3 placeholder-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent" placeholder="Reminder: e.g., Group session at 6 PM" type="text"/>
+                <input id="medication-entry" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-md py-2 px-3 placeholder-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent" placeholder="Medication Taken: e.g., Naltrexone 50mg" type="text"/>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <button class="bg-[var(--primary-color)] text-white px-6 py-3 rounded-md hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition-colors duration-200 font-semibold" type="submit">Submit Entry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trends -->
+    <div id="page-trends" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 flex flex-col gap-8">
+            <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+              <h2 class="text-xl font-semibold mb-4">Last 7 Days Progress</h2>
+              <canvas id="trendsChart"></canvas>
+            </div>
+            <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+              <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">Ask Your Counselor</h2>
+                <button onclick="navigateTo('counselor-log')" class="text-sm text-[var(--primary-color)] font-semibold hover:underline">See Full Logs &rarr;</button>
+              </div>
+              <div id="recent-counselor-chat" class="space-y-4 mb-4 h-48 overflow-y-auto pr-2"></div>
+              <form id="counselor-form-trends" class="space-y-4">
+                <textarea name="counselor-question" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]" rows="3" placeholder="Ask a new question..."></textarea>
+                <button type="submit" class="w-full bg-[var(--primary-color)] text-white font-semibold py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors">Send Question</button>
+              </form>
+            </div>
+          </div>
+          <div class="lg:col-span-1 bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-xl font-semibold">Recent Logs</h2>
+              <button onclick="navigateTo('log-history')" class="text-sm text-[var(--primary-color)] font-semibold hover:underline">See Full History &rarr;</button>
+            </div>
+            <div id="previous-logs-container" class="space-y-4 max-h-[800px] overflow-y-auto pr-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log History -->
+    <div id="page-log-history" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex items-center mb-6">
+          <button onclick="navigateTo('trends')" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] mr-4 p-2 rounded-full hover:bg-[var(--secondary-color)]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h1 class="text-4xl font-bold">Full Log History</h1>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-8">
+          <div class="lg:w-1/2 bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+            <div id="calendar-container"></div>
+          </div>
+          <div class="lg:w-1/2 bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+            <div id="selected-log-container">
+              <p class="text-center text-[var(--text-secondary)]">Select a highlighted date to view the log entry.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Counselor Log -->
+    <div id="page-counselor-log" class="page-content hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex items-center mb-6">
+          <button onclick="navigateTo('trends')" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] mr-4 p-2 rounded-full hover:bg-[var(--secondary-color)]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h1 class="text-4xl font-bold">Full Counselor Log</h1>
+        </div>
+        <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+          <div id="full-counselor-chat" class="space-y-4 mb-4 h-[60vh] overflow-y-auto pr-2"></div>
+          <form id="counselor-form-full" class="space-y-4">
+            <textarea name="counselor-question-full" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]" rows="3" placeholder="Continue the conversation..."></textarea>
+            <button type="submit" class="w-full bg-[var(--primary-color)] text-white font-semibold py-2 rounded-md hover:bg-[var(--secondary-color)] transition-colors">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trophy -->
+    <div id="page-trophy" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8">Trophy Room</h1>
+        <p class="text-center text-lg text-[var(--text-secondary)] mb-10 max-w-3xl mx-auto">Celebrate your progress! Each trophy represents a significant milestone on your journey to recovery.</p>
+        <div class="max-w-xs mx-auto bg-sky-900/50 rounded-lg shadow-lg p-4 border border-sky-700 text-center mb-12">
+          <p class="text-sm text-sky-300 uppercase tracking-wider">Your Total Points</p>
+          <p class="text-4xl font-bold text-white mt-1">💎 1,250</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-yellow-400 text-center flex flex-col items-center">
+            <div class="text-6xl mb-4">🏆</div>
+            <h3 class="font-bold text-xl text-yellow-400">7-Day Streak</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">You successfully logged in for 7 days in a row. A great first step!</p>
+            <p class="text-xs text-gray-500 mt-4">Unlocked: Oct 7, 2025</p>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-yellow-400 text-center flex flex-col items-center">
+            <div class="text-6xl mb-4">🏅</div>
+            <h3 class="font-bold text-xl text-yellow-400">First Month</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">You've completed your first month with Mindful Steps. Consistency is key!</p>
+            <p class="text-xs text-gray-500 mt-4">Unlocked: Sep 28, 2025</p>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)] text-center flex flex-col items-center opacity-70">
+            <div class="text-6xl mb-4 grayscale">💎</div>
+            <h3 class="font-bold text-xl text-gray-500">30-Day Streak</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">Log in for 30 consecutive days to unlock this diamond trophy.</p>
+            <div class="w-full bg-gray-700 rounded-full h-2.5 mt-3"><div class="bg-yellow-400 h-2.5 rounded-full" style="width: 40%"></div></div>
+            <p class="text-xs text-gray-400 mt-1">12 / 30 Days</p>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)] text-center flex flex-col items-center opacity-70">
+            <div class="text-6xl mb-4 grayscale">🧠</div>
+            <h3 class="font-bold text-xl text-gray-500">Learner</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">Complete 10 articles or quizzes in the Learn tab.</p>
+            <div class="w-full bg-gray-700 rounded-full h-2.5 mt-3"><div class="bg-yellow-400 h-2.5 rounded-full" style="width: 30%"></div></div>
+            <p class="text-xs text-gray-400 mt-1">3 / 10 Completed</p>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)] text-center flex flex-col items-center opacity-50">
+            <div class="text-6xl mb-4 grayscale">🤝</div>
+            <h3 class="font-bold text-xl text-gray-500">Supporter</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">Reach out for help using the 24/7 Helpline for the first time.</p>
+            <p class="text-xs text-gray-500 mt-4">Locked</p>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)] text-center flex flex-col items-center opacity-50">
+            <div class="text-6xl mb-4 grayscale">💪</div>
+            <h3 class="font-bold text-xl text-gray-500">Resilience</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-2">Successfully navigate a day with a temptation level of 8 or higher.</p>
+            <p class="text-xs text-gray-500 mt-4">Locked</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Learn -->
+    <div id="page-learn" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8">Learn & Grow</h1>
+        <p class="text-center text-lg text-[var(--text-secondary)] mb-12 max-w-3xl mx-auto">Knowledge is power. Understand the science behind addiction, learn coping mechanisms, and discover stories of recovery.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg overflow-hidden border border-[var(--border-color)] transform hover:-translate-y-2 transition-transform duration-300">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=3432&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Brain illustration" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="font-bold text-xl mb-2">The Neuroscience of Cravings</h3>
+              <p class="text-[var(--text-secondary)] mb-4">Understand what happens in your brain during a craving and learn techniques to manage it.</p>
+              <a href="#" class="font-semibold text-[var(--primary-color)] hover:underline">Read Article &rarr;</a>
+            </div>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg overflow-hidden border border-[var(--border-color)] transform hover:-translate-y-2 transition-transform duration-300">
+            <img src="https://images.unsplash.com/photo-1516534778568-9e62de1f0050?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Friends talking" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="font-bold text-xl mb-2">Navigating Peer Pressure</h3>
+              <p class="text-[var(--text-secondary)] mb-4">Practical strategies for saying 'no' and maintaining friendships without compromising your recovery.</p>
+              <a href="#" class="font-semibold text-[var(--primary-color)] hover:underline">Watch Video &rarr;</a>
+            </div>
+          </div>
+          <div class="bg-[var(--card-background)] rounded-lg shadow-lg overflow-hidden border border-[var(--border-color)] transform hover:-translate-y-2 transition-transform duration-300">
+            <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=2874&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Quiz illustration" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="font-bold text-xl mb-2">Myth vs. Fact: Alcohol</h3>
+              <p class="text-[var(--text-secondary)] mb-4">Test your knowledge and debunk common myths about alcohol use and its effects.</p>
+              <a href="#" class="font-semibold text-[var(--primary-color)] hover:underline">Take the Quiz &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div id="page-support" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8">Get Support</h1>
+        <p class="text-center text-lg text-[var(--text-secondary)] mb-12 max-w-3xl mx-auto">You're not alone. Connect with trained professionals or find local support centers to help you on your journey.</p>
+        <div class="flex flex-col lg:flex-row gap-8">
+          <div class="lg:w-1/2 bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+            <h3 class="text-2xl font-semibold mb-4 text-center">24/7 Helpline Chat</h3>
+            <div id="helpline-chat-log" class="flex flex-col h-96 bg-[var(--background-color)] rounded-lg p-4 space-y-4 overflow-y-auto">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-[var(--primary-color)] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </div>
+                <div class="bg-[var(--secondary-color)] rounded-lg p-3 max-w-xs">
+                  <p class="text-sm">Hello Atharv, I'm your support advocate. Thank you for reaching out. How can I help you today?</p>
+                </div>
+              </div>
+            </div>
+            <form id="helpline-form" class="mt-4 flex items-center">
+              <input id="helpline-input" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-l-md py-3 px-4 placeholder-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent" placeholder="Type your message..." type="text"/>
+              <button type="submit" class="bg-[var(--primary-color)] text-white px-4 py-3 rounded-r-md hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition-colors duration-200">Send</button>
+            </form>
+          </div>
+          <div class="lg:w-1/2 bg-[var(--card-background)] rounded-lg shadow-lg p-6 border border-[var(--border-color)]">
+            <h3 class="text-2xl font-semibold mb-4 text-center">Find Local Support</h3>
+            <div class="mb-4">
+              <input type="text" placeholder="Enter your city or postcode..." class="w-full bg-[var(--background-color)] border border-[var(--border-color)] rounded-md py-3 px-4 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+            </div>
+            <div class="space-y-4 h-96 overflow-y-auto pr-2">
+              <div class="bg-[var(--background-color)] p-4 rounded-lg border border-[var(--border-color)]">
+                <h4 class="font-bold">Next Step Recovery Centre</h4>
+                <p class="text-sm text-[var(--text-secondary)]">123 Wellness St, Sydney NSW</p>
+                <p class="text-sm mt-2">Specializes in youth outpatient programs.</p>
+                <a href="#" class="text-[var(--primary-color)] font-semibold text-sm mt-2 inline-block">View Details &rarr;</a>
+              </div>
+              <div class="bg-[var(--background-color)] p-4 rounded-lg border border-[var(--border-color)]">
+                <h4 class="font-bold">Brisbane Youth Support</h4>
+                <p class="text-sm text-[var(--text-secondary)]">456 Hope Ave, Brisbane QLD</p>
+                <p class="text-sm mt-2">Free confidential counselling and group therapy.</p>
+                <a href="#" class="text-[var(--primary-color)] font-semibold text-sm mt-2 inline-block">View Details &rarr;</a>
+              </div>
+              <div class="bg-[var(--background-color)] p-4 rounded-lg border border-[var(--border-color)]">
+                <h4 class="font-bold">The Turnaround Project</h4>
+                <p class="text-sm text-[var(--text-secondary)]">789 Change Rd, Melbourne VIC</p>
+                <p class="text-sm mt-2">In-patient rehabilitation services.</p>
+                <a href="#" class="text-[var(--primary-color)] font-semibold text-sm mt-2 inline-block">View Details &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="page-settings" class="page-content hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-bold text-center mb-8">Settings</h1>
+        <p class="text-center text-lg text-[var(--text-secondary)] mb-12 max-w-3xl mx-auto">Manage your emergency contact and control when and how you and your support network receive notifications.</p>
+
+        <form id="settings-form" class="bg-[var(--card-background)] rounded-lg shadow-lg p-8 border border-[var(--border-color)] max-w-4xl mx-auto space-y-10">
+          <div>
+            <h2 class="text-2xl font-semibold border-b border-[var(--border-color)] pb-3 mb-4">Emergency Contact</h2>
+            <p class="text-sm text-[var(--text-secondary)] mb-6">This person will be notified based on the settings you choose below. This can be a parent, guardian, or trusted friend.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="contact-name" class="block text-sm font-medium mb-1">Contact Name</label>
+                <input type="text" id="contact-name" value="Harold Hao" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+              </div>
+              <div>
+                <label for="contact-phone" class="block text-sm font-medium mb-1">Contact Phone</label>
+                <input type="tel" id="contact-phone" value="0400 123 456" class="w-full bg-[var(--background-color)] border border-[var(--border-color)] rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="space-y-4">
+              <h3 class="text-xl font-semibold">Notifications for You</h3>
+              <div class="space-y-3 text-sm">
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="self-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3" checked><span>Daily greetings & reminders to log in.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="self-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Only if I miss a daily log.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="self-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Only if I'm inactive for multiple days.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="self-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Alert me if my trends show a high relapse risk.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="self-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Don't send any notifications.</span></label>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-xl font-semibold">Notifications for Your Contact</h3>
+              <div class="space-y-3 text-sm">
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Daily progress updates.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>If I miss logging in for a day.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>If I'm inactive for multiple days.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Alert them if my trends show a high relapse risk.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3"><span>Only if I report a relapse.</span></label>
+                <label class="flex items-center p-3 bg-[var(--background-color)] rounded-md border border-transparent has-[:checked]:border-[var(--primary-color)] cursor-pointer"><input type="radio" name="contact-notifications" class="h-4 w-4 text-[var(--primary-color)] bg-[var(--border-color)] border-[var(--border-color)] focus:ring-[var(--primary-color)] mr-3" checked><span>Only for SOS emergencies.</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right pt-6 border-t border-[var(--border-color)]">
+            <button class="bg-[var(--primary-color)] text-white px-6 py-3 rounded-md hover:bg-[var(--secondary-color)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-opacity-50 transition-colors duration-200 font-semibold" type="submit">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--card-background)] mt-auto border-t border-[var(--border-color)]">
+    <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-sm text-[var(--text-secondary)]">
+      <p>&copy; 2025 Mindful Steps. All rights reserved. Your path to a healthier life.</p>
+    </div>
+  </footer>
+
+  <!-- Daily Login Modal -->
+  <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="bg-[var(--card-background)] rounded-lg shadow-2xl p-8 border border-[var(--border-color)] max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+      <div class="text-6xl mb-4">🎉</div>
+      <h2 class="text-2xl font-bold">Daily Login Bonus!</h2>
+      <p class="text-[var(--text-secondary)] mt-2">You've logged in for <span class="font-bold text-white">12</span> consecutive days!</p>
+      <p class="text-lg font-semibold text-[var(--primary-color)] mt-4">You've earned <span class="font-bold">100 points!</span></p>
+      <div class="mt-6">
+        <button id="close-login-modal" class="w-full bg-[var(--primary-color)] hover:bg-[var(--secondary-color)] text-white font-bold py-3 px-4 rounded-md transition-colors">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS Modal -->
+  <div id="sos-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="bg-[var(--card-background)] rounded-lg shadow-2xl p-8 border border-[var(--border-color)] max-w-sm w-full text-center">
+      <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-red-200">
+        <svg class="h-10 w-10 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold mt-4">Emergency Alert</h2>
+      <p class="text-[var(--text-secondary)] mt-2">This will immediately notify your emergency contact and/or local emergency services with your location. Use only in a genuine crisis.</p>
+      <div class="mt-6 flex flex-col sm:flex-row-reverse gap-4">
+        <button id="confirm-sos" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-md transition-colors">Confirm & Send Alert</button>
+        <button id="cancel-sos" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-md transition-colors">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ---------- Helper: format date in LOCAL time (fix for UTC overwrite) ----------
+  const fmtLocalYMD = (d) => {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  };
+
+  // --- STATE ---
+  let dailyLogHistory = [
+    { date: '2025-10-07', mood: 'Anxious', stress: 7, temptation: 6, journal: "Felt very stressed about an upcoming exam. Had strong cravings in the afternoon but managed to get through it by going for a walk.", reminder: 'Study for exam', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-06', mood: 'Neutral', stress: 4, temptation: 2, journal: "A pretty standard day. Didn't see friends who are triggers, which helped a lot. Feeling okay.", reminder: '', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-05', mood: 'Happy', stress: 2, temptation: 1, journal: "Had a great day out with family. Didn't think about using at all. It was a good reminder of what I'm working towards.", reminder: 'Family dinner at 7pm', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-04', mood: 'Calm', stress: 3, temptation: 2, journal: "Quiet day at home, watched some movies. Felt peaceful.", reminder: '', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-03', mood: 'Sad', stress: 6, temptation: 5, journal: "Felt a bit down today, missing old habits. Talked to Harold on the helpline which helped.", reminder: '', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-02', mood: 'Neutral', stress: 4, temptation: 3, journal: "Productive day at school. Kept busy which is good.", reminder: 'Finish assignment', medication: 'Naltrexone 50mg' },
+    { date: '2025-10-01', mood: 'Happy', stress: 2, temptation: 1, journal: "First day of the month, feeling optimistic about my goals.", reminder: 'Set monthly goals', medication: 'Naltrexone 50mg' }
+  ];
+  const automatedHelplineReplies = [
+    "Thank you for sharing that. It takes courage to reach out. Could you tell me a little more about what's happening?",
+    "I hear you, that sounds incredibly tough. I'm here to listen. What's on your mind right now?"
+  ];
+  let helplineReplyIndex = 0;
+  let counselorChatHistory = [
+    { sender: 'user', text: "I noticed my mood is a lot lower on weekends when I have less to do. What strategies can I use for this?" },
+    { sender: 'counselor', text: "That's a great observation. It's common to feel that way. Let's explore creating a simple weekend routine..." },
+    { sender: 'user', text: "That makes sense. I find it hard to get motivated though." },
+    { sender: 'counselor', text: "I understand. How about we start with just one thing? A 15-minute walk on Saturday morning." }
+  ];
+
+  let trendsChart;
+  let calendarDate = new Date();
+  const todayForLog = new Date();
+
+  // --- Navigation ---
+  window.navigateTo = (pageId) => {
+    document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+    const targetPage = document.getElementById(`page-${pageId}`);
+    if (targetPage) targetPage.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const linkPage = link.dataset.page;
+      const isActive = linkPage === pageId || (pageId === 'counselor-log' && linkPage === 'trends') || (pageId === 'log-history' && linkPage === 'trends');
+      link.classList.toggle('nav-active', isActive);
+      link.classList.toggle('text-white', isActive);
+      link.classList.toggle('text-gray-300', !isActive);
+    });
+
+    if (pageId === 'trends') updateTrendsPage();
+    if (pageId === 'counselor-log') renderFullCounselorChat();
+    if (pageId === 'log-history') {
+      calendarDate = new Date();
+      renderCalendar(calendarDate.getFullYear(), calendarDate.getMonth());
+    }
+    if (pageId === 'track') document.getElementById('log-date').textContent =
+      todayForLog.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  };
+
+  const updateTrendsPage = () => {
+    renderPreviousLogs();
+    renderStaticTrendsChart();
+    renderRecentCounselorChat();
+  };
+
+  // --- Renderers ---
+  const renderPreviousLogs = () => {
+    const container = document.getElementById('previous-logs-container');
+    container.innerHTML = '';
+    const sortedLogs = [...dailyLogHistory].sort((a, b) => new Date(b.date) - new Date(a.date));
+    const recentLogs = sortedLogs.slice(0, 5);
+    if (recentLogs.length === 0) {
+      container.innerHTML = `<p class="text-center text-[var(--text-secondary)]">No logs yet. Submit your first entry on the Track page!</p>`;
+      return;
+    }
+    recentLogs.forEach(log => {
+      const logElement = document.createElement('div');
+      logElement.className = 'bg-[var(--background-color)] p-4 rounded-lg border border-[var(--border-color)]';
+      logElement.innerHTML = `
+        <div>
+          <p class="font-semibold">${new Date(log.date + 'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p>
+          <p class="text-sm text-[var(--text-secondary)] mt-1">Mood: ${log.mood} | Stress: ${log.stress}/10 | Temptation: ${log.temptation}/10</p>
+          <p class="text-sm mt-2 text-gray-400 truncate">Journal: ${log.journal || 'N/A'}</p>
+        </div>`;
+      container.appendChild(logElement);
+    });
+  };
+
+  const renderStaticTrendsChart = () => {
+    const ctx = document.getElementById('trendsChart');
+    if (!ctx) return;
+    if (trendsChart) trendsChart.destroy();
+    trendsChart = new Chart(ctx.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: ['Oct 1','Oct 2','Oct 3','Oct 4','Oct 5','Oct 6','Oct 7'],
+        datasets: [
+          { label:'Temptation Severity', data:[1,3,5,2,1,2,6], borderColor:'rgb(255, 99, 132)', backgroundColor:'rgba(255,99,132,0.2)', tension:0.4, fill:true },
+          { label:'Stress Level', data:[2,4,6,3,2,4,7], borderColor:'rgb(54, 162, 235)', backgroundColor:'rgba(54,162,235,0.2)', tension:0.4, fill:true }
+        ]
+      },
+      options:{
+        responsive:true,
+        plugins:{ legend:{ labels:{ color:'var(--text-secondary)'}}, title:{display:false}},
+        scales:{
+          y:{ beginAtZero:true, max:10, grid:{color:'var(--border-color)'}, ticks:{color:'var(--text-secondary)'}},
+          x:{ grid:{color:'var(--border-color)'}, ticks:{color:'var(--text-secondary)'}}
+        }
+      }
+    });
+  };
+
+  const renderCalendar = (year, month) => {
+    const container = document.getElementById('calendar-container');
+    const monthName = new Date(year, month).toLocaleString('en-US', { month: 'long' });
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDayOfMonth = new Date(year, month, 1).getDay();
+
+    let calendarHTML = `
+      <div class="flex items-center justify-between mb-4">
+        <button id="prev-month" class="p-2 rounded-full hover:bg-[var(--secondary-color)] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+        <h2 class="text-xl font-semibold">${monthName} ${year}</h2>
+        <button id="next-month" class="p-2 rounded-full hover:bg-[var(--secondary-color)] transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="grid grid-cols-7 gap-2 text-center text-sm text-[var(--text-secondary)] mb-2">
+        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+      </div>
+      <div class="grid grid-cols-7 gap-2 text-center">`;
+
+    for (let i=0;i<firstDayOfMonth;i++) calendarHTML += `<div></div>`;
+
+    for (let day=1; day<=daysInMonth; day++){
+      const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const logExists = dailyLogHistory.some(log => log.date === dateStr);
+      const isCurrentDate = day === todayForLog.getDate() && month === todayForLog.getMonth() && year === todayForLog.getFullYear();
+      let classes = 'p-2 rounded-full transition-colors ';
+      classes += logExists ? 'bg-sky-700 hover:bg-sky-600 cursor-pointer' : 'text-gray-600 cursor-not-allowed';
+      if (isCurrentDate) classes += ' ring-2 ring-white';
+      calendarHTML += `<div class="${classes}" data-date="${dateStr}">${day}</div>`;
+    }
+    calendarHTML += `</div>`;
+    container.innerHTML = calendarHTML;
+
+    document.getElementById('prev-month').addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth()-1); renderCalendar(calendarDate.getFullYear(), calendarDate.getMonth()); });
+    document.getElementById('next-month').addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth()+1); renderCalendar(calendarDate.getFullYear(), calendarDate.getMonth()); });
+
+    container.querySelectorAll('[data-date]').forEach(cell => {
+      if (cell.classList.contains('cursor-pointer')) {
+        cell.addEventListener('click', (e) => renderSelectedLog(e.target.dataset.date));
+      }
+    });
+
+    // >>> Use local date (FIX)
+    renderSelectedLog(fmtLocalYMD(todayForLog));
+  };
+
+  const renderSelectedLog = (dateStr) => {
+    const container = document.getElementById('selected-log-container');
+    const log = dailyLogHistory.find(l => l.date === dateStr);
+    if (log){
+      container.innerHTML = `
+        <h3 class="text-xl font-semibold mb-4">${new Date(log.date + 'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>
+        <div class="space-y-3 text-sm">
+          <p><strong>Mood:</strong> <span class="text-gray-300">${log.mood}</span></p>
+          <p><strong>Stress Level:</strong> <span class="text-gray-300">${log.stress}/10</span></p>
+          <p><strong>Temptation Severity:</strong> <span class="text-gray-300">${log.temptation}/10</span></p>
+          <div class="pt-2"><p class="font-semibold">Journal Entry:</p><p class="text-gray-300 bg-gray-900 p-2 rounded-md mt-1">${log.journal || 'N/A'}</p></div>
+          <p><strong>Reminder Set:</strong> <span class="text-gray-300">${log.reminder || 'N/A'}</span></p>
+          <p><strong>Medication Taken:</strong> <span class="text-gray-300">${log.medication || 'N/A'}</span></p>
+        </div>`;
+    } else {
+      container.innerHTML = `<p class="text-center text-[var(--text-secondary)]">No log entry for this date.</p>`;
+    }
+  };
+
+  const appendHelplineMessage = (log, message, sender) => {
+    const el = document.createElement('div');
+    if (sender === 'user') {
+      el.className = 'flex items-start gap-3 justify-end';
+      el.innerHTML = `<div class="bg-[var(--primary-color)] text-white rounded-lg p-3 max-w-xs"><p class="text-sm">${message}</p></div>
+        <div class="w-10 h-10 rounded-full bg-cover flex-shrink-0" style='background-image:url("https://images.unsplash.com/photo-1552058544-f2b08422138a?q=80&w=2598&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");'></div>`;
+    } else {
+      el.className = 'flex items-start gap-3';
+      el.innerHTML = `<div class="w-10 h-10 rounded-full bg-[var(--primary-color)] flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        </div>
+        <div class="bg-[var(--secondary-color)] rounded-lg p-3 max-w-xs"><p class="text-sm">${message}</p></div>`;
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  };
+
+  const appendCounselorMessage = (log, message, sender) => {
+    const el = document.createElement('div');
+    if (sender === 'user') {
+      el.className = 'flex justify-end';
+      el.innerHTML = `<div class="bg-[var(--primary-color)] text-white rounded-lg p-3 max-w-md"><p class="text-sm">${message}</p></div>`;
+    } else {
+      el.className = 'flex justify-start';
+      el.innerHTML = `<div class="bg-[var(--secondary-color)] rounded-lg p-3 max-w-md"><p class="text-sm">${message}</p></div>`;
+    }
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  };
+
+  const renderRecentCounselorChat = () => {
+    const container = document.getElementById('recent-counselor-chat');
+    container.innerHTML = '';
+    counselorChatHistory.slice(-4).forEach(msg => appendCounselorMessage(container, msg.text, msg.sender));
+    container.scrollTop = container.scrollHeight;
+  };
+
+  const renderFullCounselorChat = () => {
+    const container = document.getElementById('full-counselor-chat');
+    if (!container) return;
+    container.innerHTML = '';
+    counselorChatHistory.forEach(msg => appendCounselorMessage(container, msg.text, msg.sender));
+    container.scrollTop = container.scrollHeight;
+  };
+
+  const showLoginModal = () => {
+    const loginModal = document.getElementById('login-modal');
+    if (sessionStorage.getItem('loginModalShown')) return;
+    loginModal.classList.remove('hidden');
+    setTimeout(() => { loginModal.querySelector('div').classList.remove('scale-95','opacity-0'); }, 100);
+    sessionStorage.setItem('loginModalShown', 'true');
+  };
+
+  // --- Init / Events ---
+  function init(){
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => { e.preventDefault(); navigateTo(e.target.dataset.page); });
+    });
+
+    document.querySelectorAll('.range-slider').forEach(slider => {
+      const valueSpan = slider.nextElementSibling.nextElementSibling;
+      slider.addEventListener('input', (ev) => { valueSpan.textContent = ev.target.value; });
+    });
+
+    document.getElementById('sos-button').addEventListener('click', () => document.getElementById('sos-modal').classList.remove('hidden'));
+    document.getElementById('cancel-sos').addEventListener('click', () => document.getElementById('sos-modal').classList.add('hidden'));
+
+    // SAVE DAILY LOG (uses local date string)
+    document.getElementById('daily-log-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const dateStr = fmtLocalYMD(todayForLog); // <<< FIXED (local date)
+      const existingLogIndex = dailyLogHistory.findIndex(log => log.date === dateStr);
+      const newLog = {
+        date: dateStr,
+        mood: form.elements.mood.value || 'Neutral',
+        stress: parseInt(form.elements['stress-level'].value),
+        temptation: parseInt(form.elements['temptation-severity'].value),
+        journal: form.elements['journal-entry'].value,
+        reminder: form.elements['reminder-entry'].value,
+        medication: form.elements['medication-entry'].value
+      };
+      if (existingLogIndex > -1) dailyLogHistory[existingLogIndex] = newLog;
+      else dailyLogHistory.unshift(newLog);
+
+      form.reset();
+      document.querySelectorAll('.range-slider').forEach(slider => {
+        slider.value = slider.defaultValue;
+        slider.nextElementSibling.nextElementSibling.textContent = slider.defaultValue;
+      });
+      alert('Your daily log has been submitted successfully!');
+      navigateTo('trends');
+    });
+
+    document.getElementById('settings-form').addEventListener('submit', (e) => { e.preventDefault(); alert('Your notification settings have been saved.'); });
+
+    document.getElementById('helpline-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('helpline-input');
+      if (!input.value.trim()) return;
+      appendHelplineMessage(document.getElementById('helpline-chat-log'), input.value, 'user');
+      input.value = '';
+      setTimeout(() => {
+        const botReply = automatedHelplineReplies[helplineReplyIndex];
+        appendHelplineMessage(document.getElementById('helpline-chat-log'), botReply, 'bot');
+        helplineReplyIndex = (helplineReplyIndex + 1) % automatedHelplineReplies.length;
+      }, 1200);
+    });
+
+    const handleCounselorSubmit = (e) => {
+      e.preventDefault();
+      const input = e.target.querySelector('textarea');
+      if (!input.value.trim()) return;
+      counselorChatHistory.push({ sender: 'user', text: input.value });
+      input.value = '';
+      renderRecentCounselorChat();
+      renderFullCounselorChat();
+      setTimeout(() => {
+        counselorChatHistory.push({ sender: 'counselor', text: "Thank you for your question. I'll reply within 24 hours." });
+        renderRecentCounselorChat();
+        renderFullCounselorChat();
+      }, 1500);
+    };
+    document.getElementById('counselor-form-trends').addEventListener('submit', handleCounselorSubmit);
+    document.getElementById('counselor-form-full').addEventListener('submit', handleCounselorSubmit);
+
+    document.getElementById('close-login-modal').addEventListener('click', () => {
+      const loginModal = document.getElementById('login-modal');
+      loginModal.querySelector('div').classList.add('scale-95','opacity-0');
+      setTimeout(() => loginModal.classList.add('hidden'), 300);
+    });
+
+    const initialPage = window.location.hash.substring(1) || 'home';
+    navigateTo(initialPage);
+    showLoginModal();
+  }
+
+  init();
+});
+</script>
+</body>
+</html>
